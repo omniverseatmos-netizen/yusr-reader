@@ -44,7 +44,6 @@ T('no min-before-al',()=>assert(!lib.some(x=>/مِنْ ا?ل/.test(x.text)||/م�
 const hs=sc.map(e=>"'sha256-"+crypto.createHash('sha256').update(e,'utf8').digest('base64')+"'");
 T('csp',()=>{const m=h.match(/script-src ([^;"]+)/)[1];assert.equal(m,hs.join(' '));assert(!/unsafe-inline/.test(m))});
 T('fonts12',()=>assert.equal((h.match(/@font-face/g)||[]).length,12));
-console.log(pass+' passed');
 // v10.6 additions
 const c2=(a,b,o)=>YA.classifyWordError(a,b,o);
 T('v10.9 title',()=>assert(/10\.9/.test(h)&&!/v10\.8/.test(h)));
@@ -63,5 +62,7 @@ T('syl الشمس',()=>assert.equal(sh('الشَّمْسُ'),'VC CVC CV'));
 T('syl تنوين',()=>assert.equal(sh('كِتَابًا'),'CV CVV CVC'));
 T('syl بلا تشكيل → null',()=>assert.equal(SY('كتاب'),null));
 T('tabs script present',()=>assert(h.includes('id="syl-sec"')&&h.includes('warm-sec')&&h.includes('chk-sec')));
+T('bfcache reset keeps selected-sample rollback aligned',()=>{const m=h.match(/function resetTransientText\(\)\{([\s\S]*?)\n \}/);assert(m);assert.match(m[1],/prevSample\s*=\s*"0"/);assert.match(m[1],/sample\.value\s*=\s*"0"/)});
+T('custom reading text is excluded from saved preferences',()=>{assert.match(h,/const \{\s*text,\s*mark,\s*\.\.\.prefs\s*\}\s*=\s*S/);assert.match(h,/k === "text" \|\| k === "mark"/)});
 T('p=0.75 معنون بصدق',()=>assert(h.includes('غير دال إحصائيًا، p = 0.75')));
-console.log('v10.9 checks done');
+console.log(pass + ' passed across all v10.9 regression checks');
