@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#E8EFEE">
 <link rel="icon" href="data:,">
 <meta name="description" content="يُسْر: قارئ عربي مساند يعمل دون اتصال، بمسطرة تركيز ونطق متزامن وتحليل قراءة حتمي. نموذج بحثي أولي لا يشخّص ولا يعالج.">
-<title>يُسْر — قارئ عربي مساند · نسخة العرض v10.8 (ADC 2026)</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vouqLoVO6stNQjh1JiFzuXHFzVPr68LNIX1jVpA1GFI=' 'sha256-fs3n0cQiVAKWQdxFtDetjcUOle/6VR+2dNyyJQz3Tvw=' 'sha256-/afzY0mvO5jszOP9r2p7/+Y18wej+gjOH7judkxSURg='; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>يُسْر — قارئ عربي مساند · نسخة العرض v10.8.1 Responsive (ADC 2026)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vouqLoVO6stNQjh1JiFzuXHFzVPr68LNIX1jVpA1GFI=' 'sha256-HSP24puieTU+U7lrrNTwwV2JW6tpkHrJMPnEB8cdfCc=' 'sha256-/afzY0mvO5jszOP9r2p7/+Y18wej+gjOH7judkxSURg='; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <!-- الخطوط المضمّنة (woff2 مقتطعة على الحروف العربية، وعلى الأرقام وعلامات الترقيم من الأجزاء اللاتينية لحزم @fontsource)، كلها بترخيص SIL Open Font License 1.1:
      IBM Plex Sans Arabic — Copyright 2019 IBM Corp.
      Noto Kufi Arabic — Copyright 2019-2022 Google LLC
@@ -454,9 +454,8 @@ li{margin:6px 0;line-height:1.9}
   .h-name{font-size:2.7rem}
   .hero{padding:16px 16px 18px}
   .hero-top{margin-bottom:4px}
-  header .badges{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 0;padding:2px 16px;scrollbar-width:none}
-  header .badges::-webkit-scrollbar{display:none}
-  header .badge{flex:none;white-space:nowrap}
+  header .badges{flex-wrap:wrap;justify-content:center;overflow:visible;margin:14px 0 0;padding:2px 0}
+  header .badge{flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
   header .note{font-size:.86rem;line-height:1.75;padding:10px 14px;margin-inline:2px}
   .wrap{padding-inline:10px}
   .hero{border-radius:26px}
@@ -577,7 +576,7 @@ li{margin:6px 0;line-height:1.9}
     <div style="margin-top:12px">
       <label for="sample"><strong>نص نموذجي:</strong></label> <select id="sample"></select><br><br>
       <label for="src"><strong>نص مخصص (واجب، ورقة امتحان، قصة):</strong></label>
-      <textarea id="src" maxlength="50000" aria-describedby="src-limit" placeholder="الصق النص العربي هنا…"></textarea>
+      <textarea id="src" maxlength="50000" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="src-limit" placeholder="الصق النص العربي هنا…"></textarea>
       <div id="src-limit" class="hint">الحد الأقصى 50,000 حرف لحماية أداء الهاتف. النص لا يُحفظ تلقائيًا.</div>
       <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
         <button class="b p sm" id="use-src">اعرض النص المخصص</button>
@@ -726,7 +725,7 @@ li{margin:6px 0;line-height:1.9}
   </ol>
   <p class="hint">حدود معلنة: الجلسات اصطناعية للعرض ولا بيانات أطفال. توليد نصوص المكتبة بنموذج Gemini يجري خارج هذه الصفحة؛ الصفحة نفسها لا تستدعي أي نموذج. الخطوة الأخيرة تعرض حالة النطق ولا تشغّل صوتًا.</p>
 </section>
-<footer class="foot"><span><b>يُسْر</b> — قارئ عربي مساند</span><span>نموذج بحثي أولي · v10.8 · لا يشخّص ولا يعالج</span></footer>
+<footer class="foot"><span><b>يُسْر</b> — قارئ عربي مساند</span><span>نموذج بحثي أولي · v10.8.1 Responsive · لا يشخّص ولا يعالج</span></footer>
 </div>
 
 
@@ -1675,6 +1674,12 @@ function startPlayback(sIdx){
   $("#play-pause").textContent = "⏸ إيقاف مؤقت";
   playSeq(sIdx, speechToken);
 }
+function restartCurrentSentence(){
+  if(!playing) return;
+  const sIdx = words[S.mark] ? words[S.mark]._sIdx : activeSentenceIdx;
+  stopPlayback();
+  setTimeout(()=>{ if(words.length) startPlayback(Math.max(0, sIdx)); }, 0);
+}
 
 const togglePlay = ()=>{ if(playing){ stopPlayback(); } else startPlayback(words[S.mark] ? words[S.mark]._sIdx : 0); };
 $("#play-pause").onclick = togglePlay;
@@ -1763,7 +1768,10 @@ document.querySelectorAll("[data-k]").forEach(el=>{
   el.oninput = ()=>{
     S[k] = el.type==="checkbox" ? el.checked : (el.type==="range" ? +el.value : el.value);
     saveSoon(); if(el.type==="range") paintVals();
-    if(k==="tashkeel"){ build(true); return; }
+    // SpeechSynthesisUtterance لا يغيّر سرعة الجملة الحالية بعد إنشائها؛
+    // إعادة تشغيل الجملة الحالية تمنع انفصال الصوت عن التظليل بعد تغيير السرعة.
+    if(k==="rate"){ restartCurrentSentence(); return; }
+    if(k==="tashkeel"){ restartCurrentSentence(); build(true); return; }
     if(k==="lwOn" || k==="lwTh"){ analyze(); return; }
     applyLayout();
   };
@@ -2086,9 +2094,19 @@ document.querySelectorAll("[data-tour]").forEach(b => b.onclick = () => {
     finally { busy = false; run.disabled = false; }
   };
 })();
-{ const ct = $("#calm-toggle"); if(ct) ct.onclick = ()=>{ const on = document.body.classList.toggle("calm-mode"); ct.setAttribute("aria-pressed", String(on)); ct.textContent = on ? "👩‍🏫 أدوات المعلم والمحكّم" : "📖 وضع هادئ للطفل"; }; }
-bindControls(); $("#sample").value="0"; build();
-{ const bf = document.getElementById("boot-flag"); if(bf && bf.className === "bootflag") bf.remove(); } // اكتمل الإقلاع
+ { const ct = $("#calm-toggle"); if(ct) ct.onclick = ()=>{ const on = document.body.classList.toggle("calm-mode"); ct.setAttribute("aria-pressed", String(on)); ct.textContent = on ? "👩‍🏫 أدوات المعلم والمحكّم" : "📖 وضع هادئ للطفل"; }; }
+ // النص المخصص مؤقت للجلسة الحالية فقط؛ لا نسمح باستعادة Chrome أو BFCache له.
+ function resetTransientText(){
+   S.text = SAMPLE; S.mark = 0;
+   const src = $("#src"); if(src){ src.value = ""; src.defaultValue = ""; }
+   const sample = $("#sample"); if(sample) sample.value = "0";
+ }
+ resetTransientText(); bindControls(); build();
+ addEventListener("pageshow", e=>{
+   if(!e.persisted) return;
+   try{ stopPlayback(); resetTransientText(); build(); }catch(_e){}
+ });
+ { const bf = document.getElementById("boot-flag"); if(bf && bf.className === "bootflag") bf.remove(); } // اكتمل الإقلاع
 </script>
 <script>
 "use strict";
