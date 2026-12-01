@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Yusr 10-2026.zip",
+    "bytes": 4718697,
+    "sha256": "60a7b0dd143c9a4cb12453d82b6e6abc7065c2312c14df2969ab27ee18d8add7"
+  },
+  {
+    "name": "YusR 2.zip",
+    "bytes": 6466285,
+    "sha256": "a4a18c2e1e815c01c6e69297f95be265bbded33e7cd0ac1909b6528353463341"
+  },
+  {
+    "name": "New folder YusR .zip",
+    "bytes": 44137300,
+    "sha256": "faccece07897bc737bcd2e764a1218ead67ec69dc09bad87c5e2ca250cf65dc8"
+  },
+  {
+    "name": "YUSR_RC3_1_4_GUIDED_LIBRARY_2026-11-20.zip",
+    "bytes": 127494374,
+    "sha256": "ac180ecfbeb1b7cd939145286f04ee69415193f3e0d60fe0f4283aa2ec9b3419"
+  },
+  {
+    "name": "YUSR_LIVE_LAB_v0.1_2026-11-20.zip",
+    "bytes": 38605,
+    "sha256": "1626d2dd0c6bffe8205e1219f919e4aba8967d7da660cfb696752f094ca8f096"
+  },
+  {
+    "name": "YUSR_LIVE_LAB_v0.2_2026-11-21..zip",
+    "bytes": 72652,
+    "sha256": "3814d822ec4e034ffc3f0cd97da21ba243921ca4df11dc68da768bce0bade654"
+  },
+  {
+    "name": "YUSR_RC3_2_STAGING_2026-11-21.zip",
+    "bytes": 132573,
+    "sha256": "98d62ee76f719c8aafa0a310b74766856ffed22dfe1aaad4293f04bfd2aabc65"
+  },
+  {
+    "name": "YUSR_LIVE_LAB_v0.2_2026-11-21.zip (source archive uploaded separately)",
+    "bytes": 42336,
+    "sha256": "b570efc8c6e0a8f900493d38f0953bcb6670b9451e9f5aedadf8ee898af7d5bc"
+  }
+]

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>يُسْر — خطوات التطوير (10.9)</title>
+<style>
+:root{color-scheme:light;--bg:#fbf7ef;--ink:#1f2a37;--muted:#4b5563;--brand:#0f766e;--line:#d6cfc2;--warn:#b45309;--focus:#1d4ed8;--ok:#166534}
+*{box-sizing:border-box}
+body{margin:0;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,-apple-system,sans-serif;line-height:1.8;font-size:18px}
+main{max-width:720px;margin:0 auto;display:grid;gap:14px}
+h1{font-size:1.5rem;line-height:1.4;margin:.2rem 0}
+h2{font-size:1.15rem;margin:0 0 4px}
+h3{font-size:1rem;margin:.8rem 0 .2rem}
+p{margin:.3rem 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:#f3efe5;color:var(--ink)}
+.tag.warn{border-color:var(--warn);color:var(--warn);background:#fef3c7}
+.tag.ok{border-color:var(--ok);color:var(--ok);background:#dcfce7}
+a.go{display:block;margin-top:10px;min-height:52px;padding:14px 16px;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;text-align:center}
+a.go.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+a.lnk{color:var(--brand);font-weight:700}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.muted{color:var(--muted);font-size:.92rem}
+ul,ol{margin:.4rem 0;padding-inline-start:1.3rem}
+li{margin:.2rem 0}
+nav.top{display:flex;flex-wrap:wrap;gap:10px}
+nav.top a{flex:1 1 140px;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+code{direction:ltr;unicode-bidi:embed;background:#f3efe5;padding:1px 6px;border-radius:6px;font-size:.9em}
+details{margin:.4rem 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<header class="card"><span class="tag">خارطة الطريق</span><h1>يُسْر — خطوات التطوير القادمة</h1><p class="muted">ما أُنجز، وما هو قادم، وما لم يُجرَّب بعد. لا يُنسب أي بند قادم إلى النسخة الحالية.</p></header>
+<nav class="top" aria-label="التنقل">
+  <a href="./index.html">البوابة</a>
+  <a href="./guide.html">شرح التطبيق</a>
+  <a href="./roadmap.html">خطوات التطوير</a>
+</nav>
+<section class="card"><h2>أين نقف الآن</h2><ul><li>قارئ 10.9 المتجاوب: مجرَّب على Android، فيه إصلاح قص الشارات وإصلاح تعليق الجسم وإعادة الجملة عند تغيير السرعة.</li><li>مسار المعلم (محاكاة) والمسار المتكامل: مختبران محليًا بالكامل، مع سجل متصل ببصمات SHA-256 وبوابة موافقة للمعلم.</li><li>التشغيل الحي رقم 1 (20 نوفمبر 2026): وكيل Gemini نجح على S1 وS2 وS3، وتوليد صوت Google الجاهز (Kore) نجح، وسُمع الصوت وقيّمه المطوّر طبيعيًا ومعبّرًا. كُشفت أخطاء لغوية وتحققية في مخرجات النموذج وأُصلحت كلها (سقف المدة، صياغة الأسباب كفرضيات، منع وصف المخارج).</li><li>التشغيل الحي رقم 2 (1 ديسمبر 2026، هاتف Android): معمل الصوت نجح كاملًا — وكيل Gemini على S1 في 1.75 ث واجتاز Preflight، وتوليد صوت Kore في 8 ث، وحُفظ ملفا صوت (26.4 و25.6 ثانية)، والمطوّر (متحدث عربي) وجد النطق عربيًا سليمًا والنبرة أنثوية معبّرة. أما صفحة التشخيص المستقلة فاتصال Gemini فيها نجح (HTTP 200 في 0.95 ث) لكن المقترح رُفض محليًا لأن النموذج كتب duration بدل minutes وجعل constraints نصًا بدل مصفوفة، فالفاحص الصارم عمل كما صُمّم. أُصلح السبب بفرض مخطط JSON على الطلب وتوضيح المفاتيح في التعليمات، وأُضيف اختبار انحدار؛ أُعيد التشغيل الحي بعد الإصلاح على Android ونجح على S1 وS2 وS3 (مخطط JSON وPreflight سليمان من المحاولة الأولى، بلا 503).</li><li>أُضيفت جولة صوتية مرشدة داخل التطبيق بصوت عربي مولَّد مسبقًا؛ يلزم بعدها اختبار استماع محكَّم لها.</li><li>معمل المحكّم: يتيح لمن يملك مفتاحًا أن يرى الدورة الحية بنفسه.</li></ul></section>
+<section class="card"><h2>القريب (قبل أي توسع)</h2><ul><li>قياس التزامن الحقيقي: تسجيل وقت كل كلمة وسرعتها الفعلية على 0.30/0.55/0.75/1.20 لتحديد هل السبب قص محرك Android أم مؤقّت تقديري.</li><li>سجل سيناريوهات واحد بمعرّف واسم ومحتوى ثابت مشترك بين كل المسارات.</li><li>قوائم مترابطة: اختيار السيناريو يفلتر المهارة والهدف فلا تظهر تركيبات تُحجب بعد الضغط.</li><li>رسائل أسباب عربية محددة بدل الرموز الإنجليزية.</li><li>تنظيف التظليل (إزالة بقايا التظليل القديم) وشرح معنى الإطار الفارغ مقابل التعبئة الصفراء.</li><li>زر «نسخ التقرير» للـJSON والسجل على الهاتف.</li><li>اختبار Android موثّق باستمارة UAT-11 على خطة قابلة للاعتماد وتغيير اختيار واحد.</li></ul></section>
+<section class="card"><h2>المتوسط</h2><ul><li>مراجعة بشرية عربية لنصوص المكتبة الـ54، واختبار استماع محكَّم من عدة متحدثين للعربية.</li><li>T6 الحقيقي (بروتوكول التجربة الميدانية) ببيانات اصطناعية أولًا.</li><li>تفعيل الوكيل الحي في بيئة اختبار بمصادقة وحصص وسجلات مجهّلة، بعد إغلاق ما سبق فقط.</li><li>بنك Avatars اصطناعية أوسع.</li></ul></section>
+<section class="card"><h2>بناء ZONOS (قيد الدراسة — لم يُجرَّب بعد)</h2><p>ZONOS3-Mini نموذج صوت يعمل داخل المتصفح عبر WebGPU وتذكر مصادره الرسمية دعم العربية والتحكم في سرعة الإلقاء، ومن مزاياه المحتملة التشغيل المحلي دون سحابة. لم نختبره في يُسْر حتى الآن، ولا نعدّه جزءًا من النسخة الحالية.</p><ul><li>الخطة: مختبر صوت محلي مستقل (lab-voice-local) لا يدخل القارئ، بواجهة موحدة تُرجع الصوت للقارئ دون أن يعرف نوع المحرك.</li><li>قياسات قبل أي دمج: زمن أول صوت، الذاكرة، حرارة الهاتف، نسبة النجاح، العمل دون إنترنت بعد تنزيل الأوزان، وحذف الذاكرة المخزنة.</li><li>محاذاة الكلمات مع الصوت الفعلي بدل التوقيت التقديري.</li><li>بصمة الصوت: اختيارية ومحلية فقط وبموافقة صريحة لبالغ مشارك مع زر حذف، ولا استنساخ لأصوات الأطفال. يبقى صوت اصطناعي محلي افتراضي دائمًا.</li></ul></section>
+<section class="card"><h2>أبعد مدى</h2><ul><li>تخصيص الصوت المشفّر والمحلي لكل دور (معلم / ولي أمر) بمفتاح منفصل.</li><li>دراسة أثر مصممة بعناية مع جهات مختصة قبل أي ادعاء تعليمي.</li><li>تعاون مؤسسي ومراجعة سريرية.</li></ul></section>
+<section class="card"><h2>حدود ثابتة</h2><ul><li>لا تشخيص ولا علاج ولا ادعاء أثر تعليمي قبل دراسة أثر.</li><li>لا بيانات أطفال حقيقية في أي مسار قبل مراجعة الخصوصية والموافقات.</li><li>الوكيل يختار من مكتبة مغلقة ولا يعتمد شيئًا دون موافقة المعلم.</li></ul></section></main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿ID,البند,طريقة التحقق,الحالة,الحدود/الملاحظات
+A1,استيراد كل الوحدات وصحة الصياغة,Node syntax/import checks,PASS,ليس اختبار Chrome
+A2,المكتبة الكاملة 6 مهارات/5 مستويات/4 أعمار,اختبار مصدر RC3.1.4 الأصلي,PASS,لا يثبت ملاءمة تربوية لكل تركيب
+A3,التركيبات المتوافقة,Enumeration + exact-count assertion,112 valid combos,الاختيارات قواعد توافق تصميمية
+A4,Local Pre-Proxy,Closed-schema + no-identifier patterns,PASS,ليس إثبات إخفاء هوية/تقييم قانوني
+A5,مخطط استجابة النموذج,JSON schema enums + no extra fields,PASS,يجب إعادة الفحص بعد الرد
+A6,رفض معرفات مختلقة وتغيير هدف المعلم,Negative contract tests,PASS,Mocked response
+A7,حالة review flags,Ready-status conflict guard,PASS,تحتاج مراجعًا بشريًا
+A8,تحديد 10 دقائق,2+5+3 fixed locally,PASS,لا يتنبأ بالوقت الفعلي
+A9,موافقة المعلم قبل الصوت,Fake DOM/provider UI smoke,PASS,لا نشر ولا طفل
+A10,محاولة صوت واحدة لكل خطة,Fake DOM/provider UI smoke,PASS,TTS حي لم يُجر في هذه الجولة
+A11,إبطال الخطة بعد تغيير السياق,Fake DOM/provider UI smoke,PASS,لا يغطي كل سلوكيات Android
+A12,تحويل أسماء الحروف قبل TTS,Live Lab core unit tests,6/6 suite,مراجعة سمعية مستقلة مطلوبة
+A13,Android Chrome UAT,Manual device test,NOT RUN,الخطوة الحالية التالية
+A14,Gemini live S1/S2/S3,Actual provider requests,NOT RUN,مفتاح مؤقت وحصة محدودة بعد A13
+A15,مراجعة صوت عربية مستقلة,Human listener review,NOT RUN,قبل ادعاء جودة صوت
+A16,مراجعة تربوية لأول 3 خطط,Independent adult reviewer,NOT RUN,قبل أي تعميم تربوي

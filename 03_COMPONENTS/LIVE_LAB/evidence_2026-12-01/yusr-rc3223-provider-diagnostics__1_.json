@@ -1,0 +1,91 @@
+{
+  "tool": "YUSR RC3.2.2.3 Provider Diagnostics",
+  "synthetic": true,
+  "events": [
+    {
+      "event": "gemini_connection_probe",
+      "at": "2026-12-01T04:10:12.598Z",
+      "model": "gemini-3.1-flash-lite",
+      "ok": true,
+      "elapsedMs": 955,
+      "providerContact": "response_received",
+      "httpStatus": 200,
+      "lastObservedHttpStatus": 200,
+      "attempts": 1,
+      "retryEvents": [],
+      "errorCategory": null,
+      "googleStatus": null,
+      "googleCode": null,
+      "providerMessage": null,
+      "lastProviderMessage": null,
+      "phase": "completed",
+      "localGate": {
+        "passed": true,
+        "reasonCodes": []
+      },
+      "responseSchemaValid": null,
+      "preflightPassed": null,
+      "keyLogged": false,
+      "promptLogged": false
+    },
+    {
+      "event": "gemini_live_agent_plan",
+      "at": "2026-12-01T04:10:23.245Z",
+      "model": "gemini-3.1-flash-lite",
+      "ok": false,
+      "elapsedMs": 7267,
+      "providerContact": "response_received",
+      "httpStatus": 200,
+      "lastObservedHttpStatus": 200,
+      "attempts": 2,
+      "retryEvents": [
+        {
+          "attempt": 1,
+          "httpStatus": 503,
+          "delayMs": 1200,
+          "reason": "retryable_5xx"
+        }
+      ],
+      "errorCategory": null,
+      "googleStatus": null,
+      "googleCode": null,
+      "providerMessage": null,
+      "lastProviderMessage": null,
+      "phase": "unknown",
+      "localGate": {
+        "passed": true,
+        "reasonCodes": []
+      },
+      "responseSchemaValid": false,
+      "preflightPassed": false,
+      "keyLogged": false,
+      "promptLogged": false
+    },
+    {
+      "event": "gemini_live_agent_plan",
+      "at": "2026-12-01T04:10:58.881Z",
+      "model": "gemini-3.1-flash-lite",
+      "ok": false,
+      "elapsedMs": 5347,
+      "providerContact": "response_received",
+      "httpStatus": 200,
+      "lastObservedHttpStatus": 200,
+      "attempts": 1,
+      "retryEvents": [],
+      "errorCategory": null,
+      "googleStatus": null,
+      "googleCode": null,
+      "providerMessage": null,
+      "lastProviderMessage": null,
+      "phase": "unknown",
+      "localGate": {
+        "passed": true,
+        "reasonCodes": []
+      },
+      "responseSchemaValid": false,
+      "preflightPassed": false,
+      "keyLogged": false,
+      "promptLogged": false
+    }
+  ]
+}

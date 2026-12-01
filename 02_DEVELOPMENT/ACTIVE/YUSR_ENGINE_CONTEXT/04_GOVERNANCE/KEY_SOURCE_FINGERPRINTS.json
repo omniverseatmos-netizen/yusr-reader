@@ -1,0 +1,32 @@
+[
+  {
+    "label": "production_v10_8_html",
+    "source_path_in_review_workspace": "/mnt/data/yusr_review/rc314/00_PRODUCTION_BASELINE_v10.8/02_HOST/index.html",
+    "bytes": 630307,
+    "sha256": "fa8ab5ced16ec7e20f404403f751da54ff5858ca69e0e0ff3d6a4e65a5741a11"
+  },
+  {
+    "label": "canonical_RC3_1_4_library",
+    "source_path_in_review_workspace": "/mnt/data/yusr_review/rc314/01_DEVELOPMENT_RC3.1.4/YUSR_v10.9_RC3.1.4_FINAL/06_AI_PRIVACY_PROTOTYPE/staging/guided-teaching-library.mjs",
+    "bytes": 18672,
+    "sha256": "d0d887e24a919aa47e02acf5512cc0cfc00ea7981794a626dffcb409b0d9a414"
+  },
+  {
+    "label": "live_lab_v0_2_lab_core",
+    "source_path_in_review_workspace": "/mnt/data/yusr_review/live_v02_code/YUSR_LIVE_LAB_v0/lab-core.mjs",
+    "bytes": 6233,
+    "sha256": "e55b7891aa78c10cb1894478fa61bdb19f627346cdc82932ac98e9c73ea5516d"
+  },
+  {
+    "label": "live_lab_v0_2_net_policy",
+    "source_path_in_review_workspace": "/mnt/data/yusr_review/live_v02_code/YUSR_LIVE_LAB_v0/net-policy.mjs",
+    "bytes": 1205,
+    "sha256": "a3f0c8d6805387fd20cb1c900cadc7f0621def9b3ceab505bcfa92a5a1c0afda"
+  },
+  {
+    "label": "RC3_2_contract_reference",
+    "source_path_in_review_workspace": "/mnt/data/yusr_review/rc32/02_RC3.2_STAGING/rc32-contract.mjs",
+    "bytes": 8172,
+    "sha256": "8c9df25172e0341a6021be0b73c0178a05892686d9dd76fcbdb3a28a19d81249"
+  }
+]

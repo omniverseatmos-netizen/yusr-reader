@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://generativelanguage.googleapis.com; media-src blob:; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>يُسْر 10.9 — Staging المتكامل</title>
+  <link rel="stylesheet" href="./integrated-staging.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">YUSR · 10.9 · INTEGRATED STAGING ONLY</div>
+    <h1>وكيل التخطيط الحي — مكتبة يُسر الكاملة</h1>
+    <p>هذه الواجهة تربط الوكيل الحي بمكتبة RC3.1.4 الأصلية ذات المهارات الستة، من دون إنشاء كتالوج موازٍ أو تغيير مسار Mock المرجعي.</p>
+    <div class="notice"><strong>بيئة تطوير خاصة:</strong> استخدم السيناريوهات الاصطناعية فقط. لا تدخل اسمًا أو مدرسة أو هاتفًا أو نص قراءة أو تسجيلًا صوتيًا أو معلومات عن طفل حقيقي. مفتاح Gemini يُرسل من المتصفح مباشرة إلى Google؛ لا تنشر هذه الصفحة ولا تشاركها مع مستخدمين آخرين.</div>
+  </header>
+
+  <section class="panel">
+    <h2>1. سياق اصطناعي واختيارات المعلم المغلقة</h2>
+    <div class="grid">
+      <div><label for="scenario">سيناريو الاختبار الاصطناعي</label><select id="scenario"></select></div>
+      <div><label for="age-band">الفئة العمرية</label><select id="age-band"></select></div>
+      <div><label for="reading-level">مستوى القراءة الملاحظ</label><select id="reading-level"></select></div>
+      <div><label for="skill-need">المهارة الملحوظة</label><select id="skill-need"></select></div>
+      <div><label for="text-form">شكل مادة القراءة</label><select id="text-form"></select></div>
+      <div><label for="goal">هدف الجلسة</label><select id="goal"></select></div>
+      <div><label for="progress-band">وصف التقدم حسب ملاحظة المعلم</label><select id="progress-band"></select></div>
+    </div>
+    <p class="hint">كل القيم مغلقة ومأخوذة من مكتبة RC3.1.4 أو من مجموعة سيناريوهات اصطناعية. لا يوجد حقل نص حر في مسار الوكيل الحي. السيناريو لا يمثل طفلًا حقيقيًا ولا يصف تشخيصًا.</p>
+    <div id="evidence-note" class="evidence"><strong>نطاق الدليل</strong><p>اختر الهدف لعرض مصدره ونطاقه. المراجع لا تثبت فاعلية يُسر.</p></div>
+    <div class="actions">
+      <button id="prepare">فحص وتجهيز الحمولة محليًا</button>
+      <button id="clear" class="secondary">إعادة ضبط الاختيارات</button>
+    </div>
+    <p id="preproxy-status" class="status" role="status" aria-live="polite">لم يبدأ فحص ما قبل الشبكة.</p>
+    <details class="subpanel"><summary>معاينة الحمولة المحلية قبل الشبكة</summary><pre id="payload-preview">لا توجد حمولة بعد.</pre></details>
+  </section>
+
+  <section class="panel">
+    <h2>2. إذن اتصال Google وتشغيل الوكيل</h2>
+    <label for="api-key">مفتاح Gemini API (اختياري للاختبار الحي فقط)</label>
+    <input id="api-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتبه في الصفحة ولا ترسله في المحادثة">
+    <label class="consent"><input type="checkbox" id="live-consent"> أفهم أن الطلب سيخرج مباشرة من المتصفح إلى Google باستخدام مفتاح API في ذاكرة الصفحة، وأؤكد أنني أستخدم سيناريوهات اصطناعية فقط.</label>
+    <p class="hint">المفتاح لا يُخزن في LocalStorage أو ملف أو سجل. يظل موجودًا في ذاكرة الصفحة ويُرسل في ترويسة الطلب. لا توجد مصادقة مؤسسية أو حد تكلفة أو حماية خادم في هذا الفرع.</p>
+    <div class="actions"><button id="generate" disabled>تشغيل Gemini لاختيار الأنشطة</button></div>
+    <p id="agent-status" class="status" role="status" aria-live="polite">جهّز الحمولة أولًا، ثم أدخل المفتاح وفعّل الموافقة الصريحة للاختبار الحي.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. الخطة وفحص المخرجات</h2>
+    <div id="plan" class="plan" hidden></div>
+    <div class="actions">
+      <button id="approve" disabled>موافقة المعلم للمعاينة فقط</button>
+      <button id="reject" class="secondary" disabled>رفض المقترح</button>
+      <button id="reset-plan" class="secondary" disabled>إنهاء المقترح</button>
+    </div>
+    <p id="validation" class="status">لم تبدأ مراجعة مخرجات النموذج.</p>
+    <details class="subpanel"><summary>الاستجابة التقنية ومعرّفات الخطة</summary><pre id="raw-plan">لا توجد استجابة بعد.</pre></details>
+  </section>
+
+  <section class="panel">
+    <h2>4. معاينة الصوت بعد موافقة المعلم فقط</h2>
+    <label for="voice">الصوت</label>
+    <select id="voice"><option value="Kore">Kore</option><option value="Puck">Puck</option><option value="Charon">Charon</option><option value="Zephyr">Zephyr</option><option value="Aoede">Aoede</option><option value="Fenrir">Fenrir</option></select>
+    <button id="make-audio" disabled>إنشاء معاينة صوتية واحدة</button>
+    <audio id="player" controls hidden></audio>
+    <a id="download-audio" hidden>تنزيل WAV</a>
+    <p id="voice-status" class="status">الصوت مقفول حتى موافقة المعلم. وقد راجع المطوّر (متحدث عربي) صوت Google الجاهز في تجارب سابقة ووجده سليم النطق ومعبّرًا؛ استمع إلى هذه المعاينة وقيّمها بنفسك.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5. سجل الجلسة التقنية</h2>
+    <p class="hint">يسجل معرفات ونتائج وتوقيتات وبصمات فقط. لا يحفظ مفتاح API أو صوتًا أو نصًا حرًا.</p>
+    <button id="download-log" disabled>تنزيل سجل JSON</button>
+    <pre id="log">لا توجد أحداث.</pre>
+  </section>
+  <footer>10.9 فرع Staging مستقل. مكتبة RC3.1.4 هي المصدر الوحيد للأهداف والأنشطة. مدة الجلسة ثابتة محليًا: 2 + 5 + 3 = 10 دقائق. لا يوجد اتصال أو صوت إلا بعد إجراء المعلم الصريح. لا تشخيص ولا ادعاء أثر تعليمي أو علاجي.</footer>
+</main>
+<script type="module" src="./integrated-ui.mjs"></script>
+</body>
+</html>

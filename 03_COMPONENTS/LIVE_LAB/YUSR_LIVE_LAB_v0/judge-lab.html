@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://generativelanguage.googleapis.com; media-src blob:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>يُسْر — معمل المحكّم (Judge Lab)</title>
+<link rel="stylesheet" href="./judge-lab.css">
+</head>
+<body>
+<main>
+<h1>يُسْر — معمل المحكّم <small>Judge Lab · Staging</small></h1>
+<p class="warn" id="notice"></p>
+
+<section><h2>١) مفتاحك</h2>
+<p>أدخل مفتاح Gemini API الخاص بك (يُفضّل مؤقتًا ومحدود الحصة). يبقى في ذاكرة الصفحة فقط، ولا يُحفظ ولا يمر على أي خادم لنا؛ الطلبات تذهب من متصفحك إلى Google مباشرة.</p>
+<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="GEMINI API KEY">
+<div class="row"><label>نموذج الوكيل <input id="textModel" value="gemini-3.1-flash-lite"></label>
+<label>نموذج الصوت <input id="ttsModel" value="gemini-3.8-flash-tts"></label></div></section>
+
+<section><h2>٢) مرآة الخصوصية (على جهازك)</h2>
+<select id="scenario"></select> <button id="btnMirror">جهّز المرآة</button>
+<div class="cols"><div><h3>الجانب الحقيقي — لا يغادر الجهاز</h3><pre id="real"></pre></div>
+<div><h3>المرسَل للنموذج — الأفاتار فقط</h3><pre id="sent"></pre></div></div></section>
+
+<section><h2>٣) وكيل Maestro</h2>
+<button id="btnAgent" disabled>شغّل الوكيل</button>
+<h3>اقتراح (نسخة الأفاتار كما رآها النموذج)</h3><pre id="replyAvatar"></pre>
+<h3>عرض المعلم (بعد استرجاع الأسماء محليًا)</h3><pre id="replyTeacher"></pre>
+<h3>فحص Preflight</h3><pre id="preflight"></pre>
+<h3>المرسَل فعليًا إلى Google (بدون المفتاح)</h3><pre id="outbound"></pre></section>
+
+<section><h2>٤) قارئ بصوت مخصص (أصوات Google الجاهزة)</h2>
+<p class="warn">لا استنساخ أصوات في هذا المعمل. لا ترفع تسجيلات. النص المُرسل للصوت يُستبدل فيه أي اسم بكلمة محايدة.</p>
+<div class="row"><label>الصوت <input id="voice" list="voices" value="Kore"><datalist id="voices"><option>Kore</option><option>Puck</option><option>Charon</option><option>Zephyr</option><option>Aoede</option><option>Fenrir</option></datalist></label></div>
+<label>توجيه الأسلوب <textarea id="style" rows="2">اقرأ بالعربية الفصحى ببطء ووضوح وبنبرة هادئة مشجعة للطفل:</textarea></label>
+<button id="btnTts" disabled>ولّد الصوت</button>
+<audio id="player" controls></audio> <a id="dl" hidden>تنزيل WAV</a>
+<p id="voiceStatus"></p></section>
+
+<section><h2>٥) سجل التجربة</h2>
+<button id="btnLog" disabled>نزّل السجل (JSON)</button> <a id="logLink" hidden>سجل</a>
+<pre id="log"></pre></section>
+
+<section><h2>استنساخ الصوت — مصمَّم ومغلق</h2>
+<p>تخصيص الصوت بتسجيل بالغ (معلم أو ولي أمر) محلي ومشفّر وبموافقة وبمفتاح منفصل لكل دور، ولا يوجد استنساخ لأصوات الأطفال. هذا المعمل لا يفتح أي استنساخ، ولا يقبل رفع عينات صوتية.</p></section>
+</main>
+<script type="module" src="./judge-lab-ui.mjs"></script>
+</body>
+</html>

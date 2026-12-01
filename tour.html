@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; media-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>يُسْر — الجولة الصوتية المرشدة (10.9)</title>
+<style>
+:root{color-scheme:light;--bg:#fbf7ef;--ink:#1f2a37;--muted:#4b5563;--brand:#0f766e;--line:#d6cfc2;--focus:#1d4ed8;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",system-ui,-apple-system,sans-serif;line-height:1.5;display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header.bar{flex:0 0 auto;background:#fff;border-bottom:2px solid var(--line);padding:6px 10px}
+.row{display:flex;gap:6px;align-items:center}
+.top{justify-content:space-between;margin-bottom:4px}
+h1{font-size:.98rem;margin:0;line-height:1.3;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pos{font-size:.78rem;color:var(--muted);white-space:nowrap}
+button,select,a.btn{min-height:44px;padding:4px 10px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#ctl button{flex:1 1 0;min-width:0}
+#ctl button.primary{flex:1.6 1 0}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.opts{margin-top:6px;justify-content:space-between}
+.opts label{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;white-space:nowrap}
+.opts select{min-height:38px;padding:2px 6px;font-size:.85rem}
+.opts input{width:20px;height:20px}
+.opts button{min-height:38px;font-size:.85rem;padding:2px 10px}
+.opts button[aria-expanded="true"]{background:var(--ink);color:#fff}
+#status{margin:2px 0 0;font-size:.82rem;color:var(--muted);min-height:1.2em}
+#status.warn{color:var(--warn);font-weight:700}
+main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+#reading{display:none;padding:18px;overflow:auto;font-size:1.15rem;line-height:2;flex:1}
+#panel{position:absolute;inset-inline:0;top:0;max-height:70%;overflow:auto;background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 6px 16px rgba(0,0,0,.18);padding:10px 14px;z-index:5}
+#panel[hidden]{display:none}
+#panel h2{font-size:.95rem;margin:.2rem 0}
+#panel p,#panel li{font-size:.95rem;line-height:1.8}
+ul{margin:.2rem 0;padding-inline-start:1.2rem}
+.note{font-size:.8rem;color:var(--muted)}
+nav#steps{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#f3efe5;border-top:2px solid var(--line)}
+nav#steps button{flex:0 0 auto;min-height:40px;font-size:.8rem;padding:4px 10px}
+nav#steps button[aria-current="true"]{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="row top"><h1 id="stepTitle">الجولة الصوتية المرشدة</h1><span id="pos"></span></div>
+  <div class="row" id="ctl" role="group" aria-label="التحكم في الجولة">
+    <button id="prev" type="button">السابق</button>
+    <button id="play" type="button" class="primary">ابدأ الجولة</button>
+    <button id="next" type="button">التالي</button>
+  </div>
+  <div class="row opts">
+    <label>السرعة <select id="rate" aria-label="سرعة الصوت"><option value="0.85">أبطأ</option><option value="1" selected>عادية</option><option value="1.15">أسرع</option></select></label>
+    <label><input id="auto" type="checkbox" checked> تلقائي</label>
+    <button id="btnTx" type="button" aria-expanded="false" aria-controls="panel">النص</button>
+    <button id="btnTry" type="button" aria-expanded="false" aria-controls="panel">جرّب</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</header>
+<main>
+  <section id="panel" hidden>
+    <div id="pTx" hidden><h2>النص المكتوب</h2><p id="text"></p><p class="note" id="disclosure"></p></div>
+    <div id="pTry" hidden><h2>جرّب الآن</h2><ul id="tryList"></ul><a id="openFull" class="btn" target="_blank" rel="noopener" hidden>افتح الصفحة في تبويب كامل</a></div>
+  </section>
+  <iframe id="frame" title="الصفحة التي تشرحها الخطوة الحالية" hidden></iframe>
+  <section id="reading" aria-live="off"></section>
+</main>
+<nav id="steps" aria-label="خطوات الجولة"></nav>
+<script type="module" src="./tour/tour.mjs"></script>
+</body>
+</html>

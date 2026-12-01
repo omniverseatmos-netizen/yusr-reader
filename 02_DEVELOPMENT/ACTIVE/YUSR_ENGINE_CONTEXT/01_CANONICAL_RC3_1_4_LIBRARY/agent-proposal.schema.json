@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yusr:agent-proposal:v1",
+  "title": "Yusr Teacher Agent Proposal v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "objective",
+    "stages",
+    "constraints"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "yusr.agent-proposal.v1"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 240,
+      "pattern": "^(?=.*\\s)\\S(?:.*\\S)?$"
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "minutes",
+            "instruction"
+          ],
+          "properties": {
+            "id": {
+              "const": "warmup"
+            },
+            "minutes": {
+              "const": 2
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "minutes",
+            "instruction"
+          ],
+          "properties": {
+            "id": {
+              "const": "guided-reading"
+            },
+            "minutes": {
+              "const": 5
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "minutes",
+            "instruction"
+          ],
+          "properties": {
+            "id": {
+              "const": "reflection"
+            },
+            "minutes": {
+              "const": 2
+            },
+            "instruction": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 180
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "constraints": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "teacher_approval_required",
+          "no_diagnosis",
+          "no_direct_child_contact"
+        ]
+      }
+    }
+  }
+}

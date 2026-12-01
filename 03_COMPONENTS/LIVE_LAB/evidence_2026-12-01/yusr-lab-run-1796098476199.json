@@ -1,0 +1,54 @@
+{
+  "tool": "YUSR Judge Lab v0",
+  "synthetic": true,
+  "entries": [
+    {
+      "step": "agent",
+      "at": "2026-12-01T04:14:07.822Z",
+      "model": "gemini-3.1-flash-lite",
+      "ok": true,
+      "ms": 1752,
+      "usage": {
+        "promptTokenCount": 416,
+        "candidatesTokenCount": 334,
+        "totalTokenCount": 750,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 416
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSha256": "af0cc8d873ecbbe80765b56959d5f491b105075a5752a59190445d8b790c460a",
+      "note": "toolSteps=0; infraRetries=0; instructionsSha256=4fecd71f9b16a8347ad3d677bc4e4969b5b22e45831e897cee9491a99e39cf1f; requestSha256=995b57a21cf6089a44681c7bf2f4366aa52bafc89336602a1f226f12829f471f; preflight.passed=true"
+    },
+    {
+      "step": "tts",
+      "at": "2026-12-01T04:14:24.497Z",
+      "model": "gemini-3.8-flash-tts",
+      "ok": true,
+      "ms": 7990,
+      "usage": {
+        "promptTokenCount": 82,
+        "candidatesTokenCount": 641,
+        "totalTokenCount": 723,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 82
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "AUDIO",
+            "tokenCount": 641
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "outputSha256": "5047f1738111c902d7d878341eb0c0367baeccb29ba263df1d50467e62a6e47b",
+      "note": "voice=Kore; جودة الصوت العربي: لم تُراجع سمعيًا من متحدث عربي بعد. لا ادعاء جودة."
+    }
+  ]
+}

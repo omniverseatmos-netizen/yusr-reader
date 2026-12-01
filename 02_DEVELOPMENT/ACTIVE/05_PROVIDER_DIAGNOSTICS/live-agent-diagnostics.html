@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>يُسْر — 10.9 تشخيص Gemini والوكيل الحي</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#566979;--line:#d7e0e7;--paper:#fff;--canvas:#f2f6f8;--brand:#165d67;--brand-soft:#e8f3f3;--warn:#fff6d8;--warn-line:#e6cc78;--ok:#176b49;--bad:#a52a2a;--bad-soft:#fff0ee;--radius:15px}*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--canvas);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:4px 0 14px}.brand{font-weight:900;color:var(--brand)}.tag{font-size:.78rem;border:1px solid var(--line);background:white;border-radius:999px;padding:5px 10px;color:var(--muted)}main{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 6px 25px #17334910}h1{font-size:1.45rem;line-height:1.25;margin:0 0 5px}h2{font-size:1.05rem;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 14px}.notice{padding:12px;background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;margin:12px 0 16px}.section{border-top:1px solid #e7edf1;padding:16px 0}.section:first-of-type{border-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:9px 0}.field label{font-weight:750;display:block;margin-bottom:5px}select,input{width:100%;min-height:46px;padding:9px 11px;border:1px solid #aebdc8;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:16px}input[type=password]{direction:ltr;text-align:left}button{min-height:46px;border:1px solid transparent;border-radius:10px;background:var(--brand);color:white;font:inherit;font-weight:750;padding:9px 13px;cursor:pointer}button.secondary{background:#edf3f5;color:var(--ink);border-color:#cbd8df}button.danger{background:var(--bad-soft);color:var(--bad);border-color:#efc8c2}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.small{font-size:.83rem;color:var(--muted)}.status{margin:10px 0 0;padding:11px;border-radius:10px;background:#f2f6f8;border:1px solid var(--line);font-weight:700;overflow-wrap:anywhere}.status.ok{background:#edf8f1;border-color:#c9e3d2;color:var(--ok)}.status.bad{background:var(--bad-soft);border-color:#efc8c2;color:var(--bad)}.panel{border:1px solid var(--line);border-radius:11px;margin-top:10px;overflow:hidden}.panel h3{font-size:.92rem;margin:0;padding:9px 12px;background:#f7fafb;border-bottom:1px solid var(--line)}pre{margin:0;background:#142a38;color:#eaf2f5;padding:12px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:330px;overflow:auto;font:12px/1.5 ui-monospace,monospace}.keyrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0}.check input{width:20px;min-height:20px;flex:0 0 20px;margin-top:3px}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0}.hidden{display:none!important}@media(max-width:520px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.actions{grid-template-columns:1fr}.keyrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><div class="brand">يُسْر</div><div class="tag">10.9 · Provider diagnostics · Staging only</div></div>
+  <main>
+    <h1>تشخيص اتصال Gemini وإصلاح بوابة الوكيل</h1>
+    <p class="sub">نسخة اختبار مستقلة عن Mock وLive Lab القديم. تفصل فحص الحمولة المحلية عن فحص محتوى المقترح بعد وصول رد النموذج.</p>
+    <div class="notice"><strong>بيئة تطوير مغلقة:</strong> استخدم السيناريوهات الاصطناعية فقط. لا تدخل اسمًا أو مدرسة أو هاتفًا أو نص قراءة أو تسجيلًا صوتيًا أو بيانات طفل. مفتاح Gemini يُرسل من المتصفح مباشرة إلى Google في ترويسة الطلب؛ لا يُكتب في السجل ولا يُحفظ في LocalStorage أو ملف. لا تنشر هذه الصفحة أو تشاركها.</div>
+
+    <section class="section">
+      <h2>1. سياق اصطناعي من المكتبة الأصلية</h2>
+      <div class="grid">
+        <div class="field"><label for="scenario">سيناريو الاختبار</label><select id="scenario"><option value="letter-confusion">S1 — تمييز الحروف</option><option value="low-confidence-reader">S2 — الطلاقة دون ضغط زمني</option><option value="older-struggling-reader">S3 — فك الكلمات واحترام العمر</option></select></div>
+        <div class="field"><label for="age">الفئة العمرية</label><select id="age"></select></div>
+        <div class="field"><label for="level">مستوى القراءة الملاحظ</label><select id="level"></select></div>
+        <div class="field"><label for="skill">المهارة الملحوظة</label><select id="skill"></select></div>
+        <div class="field"><label for="form">شكل مادة القراءة</label><select id="form"></select></div>
+        <div class="field"><label for="progress">وصف التقدم الاصطناعي</label><select id="progress"><option value="steady">لا يوجد تغير واضح في الملاحظة الأخيرة</option><option value="improving">تحسن ملحوظ في الملاحظة الأخيرة</option><option value="needs_support">ما زالت هناك حاجة إلى دعم موجه</option></select></div>
+        <div class="field"><label for="goal">هدف المكتبة</label><select id="goal"></select></div>
+        <div class="field"><label for="warmup">التمهيد</label><select id="warmup"></select></div>
+        <div class="field"><label for="guided">القراءة الموجهة</label><select id="guided"></select></div>
+        <div class="field"><label for="reflection">المراجعة</label><select id="reflection"></select></div>
+      </div>
+      <p class="small">كل الخيارات من مكتبة RC3.1.4 الأصلية. لا يوجد نص حر أو نص قراءة في مسار الوكيل. السيناريوهات ليست ملفات أطفال ولا تشخيصات. مدد المخطط المرجعي: 2 + 5 + 2 = 9 دقائق.</p>
+      <div class="panel"><h3>معاينة الحمولة المحلية قبل الشبكة</h3><pre id="payload">جارٍ تجهيز سياق اصطناعي…</pre></div>
+      <div id="localStatus" class="status">فحص الحمولة المحلية قيد التنفيذ.</div>
+    </section>
+
+    <section class="section">
+      <h2>2. مفتاح Gemini واختبار الاتصال المنفصل</h2>
+      <div class="keyrow">
+        <div class="field"><label for="apiKey">Gemini API Key — اختبار حي اختياري</label><input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="أدخل المفتاح هنا"></div>
+        <button id="clearKey" class="secondary" type="button">مسح المفتاح</button>
+      </div>
+      <div class="field"><label for="model">النموذج</label><input id="model" value="gemini-3.1-flash-lite" readonly></div>
+      <label class="check"><input id="consent" type="checkbox"><span>أؤكد أنني أستخدم بيانات اصطناعية فقط، وأفهم أن الطلب سيذهب مباشرة إلى Google.</span></label>
+      <div class="actions"><button id="probe" type="button">اختبار الاتصال فقط</button><button id="generate" type="button" disabled>توليد مقترح حي</button></div>
+      <div id="providerStatus" class="status">لم يبدأ اتصال Google بعد.</div>
+      <p class="small">هذا اختبار توليد مصغر عبر generateContent للتحقق من المفتاح والنموذج وصلاحية API، وليس Ping شبكيًا فقط. يرسل عبارة اصطناعية قصيرة ولا يرسل اختيارات المكتبة. لا نكرر 429 تلقائيًا. 5xx أو أخطاء الشبكة تسمح بمحاولة ثانية واحدة كحد أقصى؛ مهلة المحاولة 12 ثانية.</p>
+    </section>
+
+    <section class="section">
+      <h2>3. المقترح الحي وفحصه بعد وصول الاستجابة</h2>
+      <div id="proposalStatus" class="status">لا توجد استجابة حتى الآن.</div>
+      <div class="actions"><button id="approve" type="button" disabled>اعتماد للمعاينة فقط</button><button id="reject" type="button" class="secondary" disabled>رفض المقترح</button></div>
+      <div class="panel"><h3>JSON المقترح وحالة التحقق</h3><pre id="proposal">لا يوجد مقترح.</pre></div>
+      <div class="panel"><h3>نتيجة Preflight بعد التوليد</h3><pre id="preflight">لم يبدأ الفحص.</pre></div>
+    </section>
+
+    <section class="section">
+      <h2>4. سجل تشخيص منقح</h2>
+      <p class="small">يسجل المرحلة ورقم HTTP وتصنيف Google وعدد المحاولات والمدة. لا يسجل المفتاح أو نص الطلب أو الرد الكامل.</p>
+      <button id="download" class="secondary" type="button" disabled>تنزيل سجل JSON</button>
+      <div class="panel"><h3>سجل الجلسة</h3><pre id="log">لا توجد أحداث بعد.</pre></div>
+    </section>
+  </main>
+  <p class="footer">يُسْر · فرع Staging مستقل · لا نشر تلقائي · لا تشخيص · لا تواصل مباشر مع المتعلم.</p>
+</div>
+<script type="module" src="./live-agent-diagnostics.mjs"></script>
+</body>
+</html>
