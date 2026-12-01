@@ -15,5 +15,6 @@ bash "$MOCK/run_mock_qa.sh"
 bash "$INT/run_integrated_qa.sh"
 node --test "$PROVIDER/test-provider-client.mjs" "$PROVIDER/test-agent-gates.mjs"
 node "$ROOT/tests/test-tour.mjs"
+node "$ROOT/tests/test-videos.mjs"
 echo 'PASS Android UAT precheck — all synthetic/local checks completed.'
 echo 'LIMIT: this script does not run Chrome on Android, call Google, or synthesize live TTS.'
