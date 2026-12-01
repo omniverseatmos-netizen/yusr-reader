@@ -1,0 +1,49 @@
+{
+  "project": "YUSR",
+  "release": "10.9-judge-final",
+  "release_type": "Demo / Judge",
+  "date": "2026-12-01",
+  "repository": "https://github.com/omniverseatmos-netizen/yusr-reader",
+  "branch": "main",
+  "base_commit_before_final_patch": "25020115f7fa24972d9c16754aa9cf9a59984152",
+  "public_pages": {
+    "portal": "https://omniverseatmos-netizen.github.io/yusr-reader/",
+    "reader": "https://omniverseatmos-netizen.github.io/yusr-reader/01_READER_10.9/02_HOST/index.html",
+    "tour": "https://omniverseatmos-netizen.github.io/yusr-reader/tour.html",
+    "videos": "https://omniverseatmos-netizen.github.io/yusr-reader/videos.html",
+    "guide": "https://omniverseatmos-netizen.github.io/yusr-reader/guide.html"
+  },
+  "external_evidence": {
+    "full_walkthrough_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519664089299280/FKyGAJJRFXZohFZy.mp4",
+    "source_file": "736239.mp4",
+    "sha256": "26f61b2cafdc9206dfad5bf359c19b809ddee6a8dbdf38fc3dd2224569c6a781",
+    "duration_seconds": 832.853106,
+    "role": "primary operational walkthrough; external file, not stored in GitHub Pages"
+  },
+  "verified_files_before_final_commit": {
+    "01_READER_10.9/02_HOST/index.html": "ea0c91f3bf3824181c5cba5ce50fd003e91fed18ae3e6c327255785e1fc50c58",
+    "01_PRODUCTION_BASELINE_v10.8/02_HOST/index.html": "fa8ab5ced16ec7e20f404403f751da54ff5858ca69e0e0ff3d6a4e65a5741a11"
+  },
+  "qa": {
+    "command": "bash RUN_ANDROID_UAT_PRECHECK.sh",
+    "local_result": "PASS after final patch",
+    "provider_client": "13/13",
+    "tour": "7 PASS",
+    "live_google_call": false,
+    "android_chrome_live": false
+  },
+  "scope": {
+    "core_reader": "local page processing after load; device TTS behavior depends on Android engine/settings",
+    "guided_tour": "bundled WAV files; no key or account",
+    "teacher_mock": "synthetic local flow",
+    "teacher_integrated": "optional external path; user-provided key; synthetic inputs",
+    "diagnostic_status": "internal engineering evidence, not independent security audit",
+    "educational_effect": "not established"
+  },
+  "not_published_as_public_evidence": [
+    "unreviewed NotebookLM PDFs and videos",
+    "materials using absolute privacy/offline/security claims",
+    "PowerPoint/PDF reports labeled TECHNICAL PASS as independent audit",
+    "ZONOS, WebLLM, or a live model inside the child reader"
+  ]
+}

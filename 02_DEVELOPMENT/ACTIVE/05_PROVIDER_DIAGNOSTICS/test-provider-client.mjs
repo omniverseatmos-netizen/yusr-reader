@@ -97,4 +97,4 @@ await test('diagnostic log has no key or prompt fields', async () => {
   const text = JSON.stringify(evt);
   assert.ok(!text.includes('TEST_SECRET_KEY')); assert.ok(!Object.keys(evt).some(k => /promptText|requestBody/i.test(k))); assert.equal(evt.httpStatus, 429); assert.equal(evt.keyLogged, false);
 });
-console.log(`${tests.length}/12 provider-client tests passed`);
+console.log(`${tests.length}/${tests.length} provider-client tests passed`);
