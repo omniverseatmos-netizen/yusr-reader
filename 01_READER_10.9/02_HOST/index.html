@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="يُسْر: قارئ عربي مساند يعالج النص وواجهة القراءة داخل الصفحة بعد تحميلها، بمسطرة تركيز ونطق متزامن وتحليل قراءة حتمي. قد يعتمد النطق على محرك الجهاز. نموذج بحثي أولي لا يشخّص ولا يعالج.">
 <title>يُسْر — قارئ عربي مساند · نسخة العرض 10.9 (ADC 2026)</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vouqLoVO6stNQjh1JiFzuXHFzVPr68LNIX1jVpA1GFI=' 'sha256-5TnXJlUwNo4bdP6Wv1UJQ4xu5fKhvgtATu8CQyP3zlc=' 'sha256-/afzY0mvO5jszOP9r2p7/+Y18wej+gjOH7judkxSURg='; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-vouqLoVO6stNQjh1JiFzuXHFzVPr68LNIX1jVpA1GFI=' 'sha256-U3ZDMnXWBAJTgDYQH1gjMuIeUxxm25wvewtU7o7v1fk=' 'sha256-/afzY0mvO5jszOP9r2p7/+Y18wej+gjOH7judkxSURg='; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
 <!-- الخطوط المضمّنة (woff2 مقتطعة على الحروف العربية، وعلى الأرقام وعلامات الترقيم من الأجزاء اللاتينية لحزم @fontsource)، كلها بترخيص SIL Open Font License 1.1:
      IBM Plex Sans Arabic — Copyright 2019 IBM Corp.
      Noto Kufi Arabic — Copyright 2019-2022 Google LLC
@@ -2099,6 +2099,7 @@ document.querySelectorAll("[data-tour]").forEach(b => b.onclick = () => {
  // النص المخصص مؤقت للجلسة الحالية فقط؛ لا نسمح باستعادة Chrome أو BFCache له.
  function resetTransientText(){
    S.text = SAMPLE; S.mark = 0;
+   prevSample = "0"; // keep the rollback value aligned with the visible default sample
    const src = $("#src"); if(src){ src.value = ""; src.defaultValue = ""; }
    const sample = $("#sample"); if(sample) sample.value = "0";
  }
