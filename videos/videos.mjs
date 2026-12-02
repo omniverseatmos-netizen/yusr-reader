@@ -1,4 +1,4 @@
-// لا يظهر الفيديو الكامل أو بندُه إلا بعد استبدال FULL_VIDEO_URL برابط HTTPS عام.
+// إبقاء هذا الكشف التدريجي للتوافق مع نسخ أقدم؛ النسخة الحالية تعرض الرابطين مباشرة.
 const link = document.getElementById('full-link');
 const href = link ? link.getAttribute('href') || '' : '';
 if (/^https:\/\//.test(href)) {

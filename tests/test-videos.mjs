@@ -12,10 +12,10 @@ const htmlWithoutFullUrl = html.replace(fullExternal[1], 'FULL_VIDEO_URL');
 assert.ok(!/https?:\/\/(?!www\.w3\.org)[^"' ]*\.(mp4|js|jpg)/.test(htmlWithoutFullUrl));
 const refs=[...html.matchAll(/(?:src|href|poster)="\.\/([^"#]+)"/g)].map(m=>m[1]); assert.ok(refs.length>=10);
 for(const r of refs){const s=await stat(path.join(root,r)); assert.ok(s.size>0,r); if(r.endsWith('.mp4')) assert.ok(s.size<95*1024*1024,r+' under GitHub limit');}
-assert.equal((html.match(/<video /g)||[]).length,5); assert.match(html,/id="full" hidden/); assert.match(html,/id="level-full" hidden/); assert.match(html,/id="full-link"/);
+assert.equal((html.match(/<video /g)||[]).length,5); assert.match(html,/id="full"/); assert.doesNotMatch(html,/id="full" hidden/); assert.doesNotMatch(html,/id="level-full" hidden/); assert.match(html,/id="full-link"/); assert.match(html,/https:\/\/youtu\.be\/adJ5kimqHa4/);
 for(const p of ['index.html','guide.html','roadmap.html']) assert.match(await readFile(path.join(root,p),'utf8'),/href="\.\/videos\.html"/);
 const tmp=await mkdtemp(path.join(os.tmpdir(),'yusr-')); await copyFile(path.join(root,'videos.html'),path.join(tmp,'videos.html')); await writeFile(path.join(tmp,'SHA256SUMS.txt'),'x\n');
 const run=a=>spawnSync('node',[path.join(root,'tools/set-full-video-url.mjs'),...(a?[a]:[])],{env:{...process.env,YUSR_SITE_ROOT:tmp},encoding:'utf8'});
 assert.notEqual(run('http://bad.example/x').status,0); const ok=run('https://drive.google.com/file/d/ABC123/view?usp=sharing&x=1'); assert.equal(ok.status,0,ok.stderr);
 assert.match(await readFile(path.join(tmp,'videos.html'),'utf8'),/ABC123\/view\?usp=sharing&amp;x=1/); assert.match(await readFile(path.join(tmp,'SHA256SUMS.txt'),'utf8'),/^[0-9a-f]{64}  videos\.html$/m);
-console.log('PASS videos: CSP, local media, five videos, hidden full link, and helper tool');
+console.log('PASS videos: CSP, local media, five videos, visible full links, and helper tool');

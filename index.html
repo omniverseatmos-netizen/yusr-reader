@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
-<title>يُسْر — بوابة التجربة (10.9)</title>
+<title>يُسْر — بوابة التجربة (10.9.1)</title>
 <style>
 :root{color-scheme:light;--bg:#fbf7ef;--ink:#1f2a37;--muted:#4b5563;--brand:#0f766e;--line:#d6cfc2;--warn:#b45309;--focus:#1d4ed8;--ok:#166534}
 *{box-sizing:border-box}
@@ -37,6 +37,7 @@ details{margin:.4rem 0}summary{cursor:pointer;font-weight:700;min-height:44px;di
   <span class="tag warn">نموذج تجريبي — ليس إصدارًا إنتاجيًا</span>
   <h1>يُسْر — بوابة التجربة</h1>
   <p>قارئ عربي يعالج النص وواجهة القراءة محليًا بعد تحميل الصفحة، مع مسار منفصل للمعلم يقترح فيه الذكاء الاصطناعي خطة من مكتبة مغلقة. وقد يعتمد النطق الحي على محرك الصوت وإعدادات الجهاز، بينما يبقى الاتصال الخارجي مسارًا اختياريًا منفصلًا.</p>
+  <p class="muted">إعداد وتطوير: <strong>أ. أحمد عبدالحليم حسن</strong> · مشروع يُسْر للقراءة العربية.</p>
   <p class="muted">لا توجد حسابات أو كلمات مرور: كل المسارات مفتوحة للتجربة. استخدم بيانات اصطناعية فقط، ولا تُدخل اسم طفل أو مدرسة أو نصًا حقيقيًا.</p>
 </header>
 <nav class="top" aria-label="التنقل">
@@ -56,6 +57,11 @@ details{margin:.4rem 0}summary{cursor:pointer;font-weight:700;min-height:44px;di
   <h2 id="sv">الفيديوهات والتجارب المسجلة</h2>
   <p>مقطع تعريفي قصير، والجولة الصوتية الكاملة داخل الموقع، وتسجيلات حية لتجارب Android.</p>
   <a class="go alt" href="./videos.html">شاهد الفيديوهات</a>
+</section>
+
+<section class="card" aria-labelledby="disclosure">
+  <h2 id="disclosure">إفصاح تقني مختصر</h2>
+  <p>القارئ الأساسي لا يستدعي نموذج ذكاء اصطناعي. مسار المعلم المحاكى يعمل من مكتبة محلية، والمسارات الحية الاختيارية تستخدم معرّفات الإعداد التالية عند تزويد المستخدم بمفتاحه: <code>gemini-3.1-flash-lite</code> لاقتراح الخطة، و<code>gemini-3.8-flash-tts</code> لتحويل النص إلى صوت. هذه المعرفات تصف إعدادات الكود الحالي، ولا تعني أن النسخة الأساسية تحتاج مفتاحًا أو اتصالًا.</p>
 </section>
 
 <section class="card" aria-labelledby="s1">

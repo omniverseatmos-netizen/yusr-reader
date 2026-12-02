@@ -1,6 +1,6 @@
 {
   "project": "YUSR",
-  "release": "10.9.1-judge-final",
+  "release": "10.9.1-post-send-review",
   "release_type": "Demo / Judge",
   "date": "2026-12-01",
   "repository": "https://github.com/omniverseatmos-netizen/yusr-reader",
@@ -29,7 +29,7 @@
     "role": "single Android Chrome device test; supplemental evidence, not universal compatibility proof"
   },
   "verified_files": {
-    "01_READER_10.9/02_HOST/index.html": "UPDATED_BY_10_9_1_PATCH",
+    "01_READER_10.9/02_HOST/index.html": "ea24dd805addd6a3fe67e0bac3f26cd574262dea8f74d4d6e1c6147ee3ec1539",
     "01_PRODUCTION_BASELINE_v10.8/02_HOST/index.html": "fa8ab5ced16ec7e20f404403f751da54ff5858ca69e0e0ff3d6a4e65a5741a11"
   },
   "qa": {

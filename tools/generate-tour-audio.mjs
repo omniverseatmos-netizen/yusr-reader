@@ -1,4 +1,4 @@
-// يُسْر 10.9 — مولّد ملفات الجولة الصوتية (يعمل في Termux/Node 18+).
+// يُسْر 10.9.1 — مولّد ملفات الجولة الصوتية (يعمل في Termux/Node 18+).
 // يقرأ tour/tour-data.mjs ويولّد tour/audio/<id>.wav بصوت جوجل الجاهز.
 // المفتاح من المتغير GEMINI_API_KEY فقط؛ لا يُطبع ولا يُكتب في أي ملف.
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
