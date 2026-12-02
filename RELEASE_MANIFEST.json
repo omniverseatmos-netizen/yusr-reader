@@ -1,6 +1,6 @@
 {
   "project": "YUSR",
-  "release": "10.9.1-post-send-review",
+  "release": "10.9.1-post-send-review-patch2",
   "release_type": "Demo / Judge",
   "date": "2026-12-01",
   "repository": "https://github.com/omniverseatmos-netizen/yusr-reader",
@@ -30,11 +30,13 @@
   },
   "verified_files": {
     "01_READER_10.9/02_HOST/index.html": "ea24dd805addd6a3fe67e0bac3f26cd574262dea8f74d4d6e1c6147ee3ec1539",
+    "index.html": "cba14338b3d287193732e0995ccefd65d55d74a9b9b795506835af8930a88200",
+    "videos.html": "3a310d468d13fe5cf9f7804f45158030418df871c0805d944406556300546991",
     "01_PRODUCTION_BASELINE_v10.8/02_HOST/index.html": "fa8ab5ced16ec7e20f404403f751da54ff5858ca69e0e0ff3d6a4e65a5741a11"
   },
   "qa": {
     "command": "bash RUN_ANDROID_UAT_PRECHECK.sh",
-    "local_result": "PASS after 10.9.1 patch",
+    "local_result": "PASS after 10.9.1 PATCH2 three-file correction",
     "reader_10_9_regression_checks": "49 PASS",
     "provider_client": "13/13",
     "tour": "7 PASS",
